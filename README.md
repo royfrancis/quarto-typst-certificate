@@ -2,14 +2,18 @@
 
 A quarto extension that uses typst to create a PDF certificate
 
-<img src="preview.jpg" width="400px">
+<img src="preview.webp" width="400px">
 
 ## Installation
 
 :warning: Requires quarto 1.4.
 
 ```
+# to install extension and sample template
 quarto use template royfrancis/quarto-typst-certificate
+
+# to install only the extension
+# quarto add royfrancis/quarto-typst-certificate
 ```
 
 ## Render
