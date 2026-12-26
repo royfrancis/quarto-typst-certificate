@@ -3,16 +3,45 @@ headnotes-1: "www.nbis.se"
 headnotes-2: "NBIS • TRAINING"
 title: "Certificate"
 bg-image: 
-  path: "assets/background.png"
+  path: "assets/arch.jpg"
 logo-image:
   path: "assets/logo.png"
+logo-height: 8mm
+fontsize: 11pt
 participant: "John Doe"
-sign-image:
-  path: "assets/signature.png"
-teacher: |
-  Course Leader | **John Doe, PhD** \
-  Associate Professor in Bioinformatics \
-  NBIS | Uppsala University
+statement: "has participated in the NBIS workshop"
+workshop: "Advanced analysis of data"
+dates: "18 - 23 Mar, 2027"
+location: "Uppsala"
+length: "40 hours"
+topics:
+  - "Introduction to data & data analysis"
+  - "Datatypes and data structures"
+  - "Literate programming using data"
+  - "Loops, conditional statements, functions and variable scope"
+  - "Importing and exporting data"
+  - "Visualization of data"
+  - "Introduction to tidy data"
+  - "Overview of package anatomy"
+signers:
+  - image: "assets/signature.png"
+    name: "John Doe, PhD"
+    text: |
+      Course Leader \
+      Associate Professor in Bioinformatics \
+      NBIS | Uppsala University
+  - image: "assets/signature.png"
+    name: "Jane Doe, PhD"
+    text: |
+      Course Teacher \
+      Bioinformatician \
+      NBIS | Lund University
+  - image: "assets/signature.png"
+    name: "Alex Doe, PhD"
+    text: |
+      Head of Training \
+      Senior Bioinformatician \
+      NBIS | Stockholm University
 footnotes: |
   This is a certificate of participation. Participants are not evaluated. \
   **National Bioinformatics Infrastructure Sweden (NBIS)** is a distributed national research infrastructure supported by the Swedish Research Council, Science for Life Laboratory, Knut and Alice Wallenberg Foundation and all major Swedish 
@@ -26,17 +55,3 @@ format:
     keep-typ: false
     font-paths: fonts
 ---
-
-has participated in the NBIS workshop **Advanced analysis of data** \
-held in **Uppsala** from **18 Mar - 23 Mar, 2024**.
-
-The workshop consisted of 40 hours of lectures and computer exercises. This included the following topics:
-
-- Introduction to data & data analysis
-- Datatypes and data structures
-- Literate programming using data
-- Loops, conditional statements, functions and variable scope
-- Importing and exporting data
-- Visualization of data
-- Introduction to tidy data
-- Overview of package anatomy
