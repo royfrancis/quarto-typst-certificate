@@ -8,7 +8,5 @@ contributes:
       template-partials:
         - typst-template.typ
         - typst-show.typ
-      filters:
-        - nbis-certificate.lua
-
-
+      papersize: a4
+      font-paths: fonts

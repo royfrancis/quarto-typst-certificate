@@ -1,6 +1,6 @@
 #show: nbis-certificate.with(
   $if(title)$
-    title: "$title$",
+    title: [$title$],
   $endif$
 
   $if(headnotes-1)$
@@ -11,26 +11,30 @@
     headnotes-2: [$headnotes-2$],
   $endif$
 
+  $if(gap)$
+    gap: $gap$,
+  $endif$
+
   $if(participant)$
     participant: [$participant$],
   $endif$
 
   $if(bg-image)$
     bg-image: (
-      path: "$bg-image.path$"
-    ), 
+      path: "$bg-image.path$".replace("\\", "")
+    ),
   $endif$
 
   $if(logo-image)$
     logo-image: (
-      path: "$logo-image.path$"
-    ), 
+      path: "$logo-image.path$".replace("\\", "")
+    ),
   $endif$
 
   $if(sign-image)$
     sign-image: (
-      path: "$sign-image.path$"
-    ), 
+      path: "$sign-image.path$".replace("\\", "")
+    ),
   $endif$
 
   $if(sign-height)$
@@ -41,7 +45,7 @@
     teacher: [$teacher$],
   $endif$
 
- $if(footnotes)$
+  $if(footnotes)$
     footnotes: [$footnotes$],
   $endif$
 

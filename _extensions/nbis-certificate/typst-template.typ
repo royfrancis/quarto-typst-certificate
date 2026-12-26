@@ -2,6 +2,10 @@
 #set par(leading: 0.7em)
 #set block(spacing: 1.4em)
 
+// paragraph spacing is a separate setting in newer typst versions
+#let has-par-spacing = sys.version >= version(0, 12, 0)
+#set par(spacing: 1.4em) if has-par-spacing
+
 #let nbis-certificate(
 
   title: none,
@@ -16,10 +20,13 @@
   sign-height: 15mm,
   teacher: none,
   footnotes: none,
-  version: "Unknown",
+  version: none,
   body
 
 ) = {
+
+  // pdf metadata
+  set document(title: title)
 
   // body font
   set text(12.5pt, font: "Lato")
@@ -27,7 +34,7 @@
   set page(
     margin: (left: 2.5cm, right: 2.5cm, top: 4.5cm, bottom: 5cm),
     background: if bg-image != none {
-      place(center + top, image(bg-image.path, height: 100%))
+      place(center + top, image(bg-image.path, width: 100%, height: 100%, fit: "cover"))
     },
 
     header: grid(
@@ -40,16 +47,19 @@
         text(weight: "medium", size: 11pt, tracking: 1.05pt, align(left + bottom, headnotes-1)),
         text(weight: "medium", size: 14pt, tracking: 1.1pt, align(left + bottom, headnotes-2))
       ),
-      align(right, image(logo-image.path, height: 13mm))
+      if logo-image != none {
+        align(right, image(logo-image.path, height: 13mm))
+      }
     ),
     footer: {
       set text(8pt)
       set par(leading: 0.5em)
       set block(spacing: 1em)
+      set par(spacing: 1em) if has-par-spacing
       set par(justify: true)
       footnotes
       set text(6pt)
-      pad(top: 1pt, version + h(1pt) + date)
+      pad(top: 1pt, (version, date).filter(it => it != none).join(h(1pt)))
     }
   )
 
@@ -84,10 +94,13 @@
     {
       set par(justify: true)
       body
-      if sign-image != none {
-        image(sign-image.path, height: sign-height)
-      }
-      teacher
+      // keep signature and teacher details on the same page
+      block(breakable: false, {
+        if sign-image != none {
+          image(sign-image.path, height: sign-height)
+        }
+        teacher
+      })
     }
   )
 }
