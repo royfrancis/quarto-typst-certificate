@@ -24,6 +24,9 @@ To modify parameters;
 quarto render index.qmd --metadata participant:"Sanna Jonsson"
 ```
 
+- Quote the version (`version: "2.0"`), otherwise trailing zeros are dropped.
+- The certificate uses the Lato font from the `fonts` folder. If the folder is moved, update `font-paths`.
+
 ---
 
-2025 • Roy Francis
+2026 • Roy Francis
