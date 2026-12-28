@@ -1,4 +1,4 @@
-# quarto-typst-certificate <picture><source media="(prefers-color-scheme: dark)" srcset="_extensions/specky/assets/nbis-scilifelab-dark.svg"><img src="_extensions/specky/assets/nbis-scilifelab.svg" alt="NBIS and SciLifeLab" height="28" align="right"></picture>
+# quarto-typst-certificate <picture><source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg"><img src="assets/logo.svg" alt="NBIS and SciLifeLab" height="28" align="right"></picture>
 
 [![deploy](https://github.com/royfrancis/quarto-typst-certificate/actions/workflows/main.yml/badge.svg)](https://github.com/royfrancis/quarto-typst-certificate/actions/workflows/main.yml)
 
