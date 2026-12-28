@@ -3,14 +3,6 @@
     title: [$title$],
   $endif$
 
-  $if(headnotes-1)$
-    headnotes-1: [$headnotes-1$],
-  $endif$
-
-  $if(headnotes-2)$
-    headnotes-2: [$headnotes-2$],
-  $endif$
-
   $if(gap)$
     gap: $gap$,
   $endif$
@@ -67,6 +59,10 @@
     sign-height: $sign-height$,
   $endif$
 
+  $if(font)$
+    font: "$font$".replace("\\", ""),
+  $endif$
+
   $if(fontsize)$
     fontsize: $fontsize$,
   $endif$
@@ -93,6 +89,10 @@
 
   $if(version)$
     version: [$version$],
+  $endif$
+
+  $if(footer-text)$
+    footer-text: [$footer-text$],
   $endif$
 
   $if(date)$

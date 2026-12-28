@@ -1,7 +1,7 @@
 #let ink = rgb("#444444")
 #let lime = rgb("#A7C948")
 
-#set text(font: "Lato", fill: ink)
+#set text(fill: ink)
 #set par(leading: 0.65em)
 #set block(spacing: 1.4em)
 
@@ -26,7 +26,7 @@
 
 // bulleted topics, filled down the first column and then the second
 #let topic-list(topics) = {
-  set par(leading: 0.5em)
+  set par(leading: 0.55em)
   let item(topic) = grid(
     columns: (1em, 1fr),
     pad(top: 0.27em, circle(radius: 0.16em, fill: lime)),
@@ -36,8 +36,8 @@
   grid(
     columns: (1fr, 1fr),
     column-gutter: 18pt,
-    stack(spacing: 0.65em, ..topics.slice(0, half).map(item)),
-    stack(spacing: 0.65em, ..topics.slice(half).map(item))
+    stack(spacing: 0.75em, ..topics.slice(0, half).map(item)),
+    stack(spacing: 0.75em, ..topics.slice(half).map(item))
   )
 }
 
@@ -59,8 +59,6 @@
 
   title: none,
   date: none,
-  headnotes-1: none,
-  headnotes-2: none,
   gap: 96pt,
   intro: none,
   participant: none,
@@ -77,7 +75,9 @@
   logo-height: 10mm,
   footnotes: none,
   version: none,
+  footer-text: none,
   fontsize: 11pt,
+  font: "Lato",
   body
 
 ) = {
@@ -86,7 +86,9 @@
   set document(title: title)
 
   // body font, all other text sizes are relative to this
-  set text(fontsize, font: "Lato")
+  // only this font is used, letters that it does not have are left blank
+  set text(fontsize, font: font, fallback: false)
+  show raw: set text(font: font)
 
   set page(
     margin: (left: 2.5cm, right: 2.5cm, top: 4.5cm, bottom: 5cm),
@@ -96,18 +98,9 @@
       place(center + top, image(bg-image.path, width: 100%, height: 100%, fit: "cover"))
     },
 
-    header: grid(
-      columns: (auto, 1fr),
-      column-gutter: 6mm,
-      align(left + horizon, stack(
-        spacing: 0.6em,
-        text(weight: "medium", tracking: 0.08em, headnotes-1),
-        text(size-h5, weight: "medium", tracking: 0.08em, headnotes-2)
-      )),
-      if logo-image != none {
-        align(right + horizon, image(logo-image.path, height: logo-height, fit: "contain"))
-      }
-    ),
+    header: if logo-image != none {
+      align(left, image(logo-image.path, height: logo-height, fit: "contain"))
+    },
     // placed from the bottom, so that longer or larger text grows upwards
     footer: align(bottom, pad(bottom: 14mm, {
       set text(size-smaller)
@@ -116,7 +109,8 @@
       set par(spacing: 1em) if has-par-spacing
       set par(justify: true)
       footnotes
-      pad(top: 1pt, (version, date).filter(it => it != none).join([ ]))
+      let stamp = (version, date).filter(it => it != none).join([ ])
+      pad(top: 1pt, (stamp, footer-text).filter(it => it != none).join([ • ]))
     }))
   )
 
@@ -141,22 +135,28 @@
   if statement != none { section(20pt, statement) }
   if workshop != none { section(13pt, text(size-h3, weight: 600, workshop)) }
 
-  // workshop details, columns fit their content with a thin line in between
+  // workshop details, columns fit their content with a thick line before each
   let details = (
     ("Date", dates),
     ("Location", location),
     ("Duration", length),
   ).filter(it => it.at(1) != none)
   if details.len() > 0 {
-    section(28pt, grid(
-      columns: 2 * details.len() - 1,
-      column-gutter: 6mm,
-      ..details.map(it => stack(
-        spacing: 0.65em,
-        caption-text(it.at(0)),
-        text(size-h5, weight: 600, it.at(1))
-      )).intersperse(line(angle: 90deg, length: 2.15em, stroke: 0.75pt + lime))
-    ))
+    // strokes are centered on the edge, so half the width is added to stay within the margin
+    let bar = 3pt
+    section(28pt, pad(left: bar / 2, grid(
+      columns: details.len(),
+      column-gutter: 9mm,
+      ..details.map(it => block(
+        stroke: (left: bar + lime),
+        inset: (left: 4mm, y: 0.5mm),
+        stack(
+          spacing: 0.65em,
+          caption-text(it.at(0)),
+          text(size-h5, weight: 600, it.at(1))
+        )
+      ))
+    )))
   }
 
   // topics
