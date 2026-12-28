@@ -1,9 +1,7 @@
 ---
-headnotes-1: "www.nbis.se"
-headnotes-2: "NBIS • TRAINING"
 title: "Certificate"
 bg-image: 
-  path: "assets/arch.jpg"
+  path: "assets/background/halftone-banner-curve.jpg"
 logo-image:
   path: "assets/logo.png"
 logo-height: 8mm
@@ -47,8 +45,9 @@ footnotes: |
   **National Bioinformatics Infrastructure Sweden (NBIS)** is a distributed national research infrastructure supported by the Swedish Research Council, Science for Life Laboratory, Knut and Alice Wallenberg Foundation and all major Swedish 
   universities in providing state-of-the-art bioinformatics to the Swedish life science research community.
 version: "v2.0."
+footer-text: "NBIS TRAINING • [www.nbis.se](https://www.nbis.se)"
 date: now
-date-format: "[Printed] DD-MMM-YYYY [at] HH:mm[.]"
+date-format: "[Created] DD-MMM-YYYY [at] HH:mm[.]"
 papersize: a4
 format:
   nbis-certificate-typst:
