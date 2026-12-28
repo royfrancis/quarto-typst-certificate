@@ -1,56 +1,152 @@
 ---
+title: quarto-typst-certificate
+subtitle: Create PDF certificates with Quarto and Typst
+format: html
+toc: true
+---
+
+[![](preview.webp){fig-alt="Certificate with a logo, participant name, workshop details, topics and signatures" width="400px"}](template.pdf)
+
+## Features
+
+- One-page A4 certificate as a PDF, with all content set in the YAML metadata
+- Workshop name, date, location, duration and topics
+- Up to three signers with signature images
+- Full-page background image and a logo
+- Any font, with Lato included
+- Text that scales with one base font size
+- Fields that are left out are not shown
+
+## Install
+
+- Requires Quarto >= 1.4.533
+- To start from the sample certificate, run in the terminal:
+
+```bash
+quarto use template royfrancis/quarto-typst-certificate
+```
+
+- To add only the extension to an existing Quarto project, run in the root of the project:
+
+```bash
+quarto add royfrancis/quarto-typst-certificate
+```
+
+Both install the extension in the `_extensions` folder. Only the first one adds the sample certificate, the images and the Lato font.
+
+## Usage
+
+`quarto use template` asks for a folder name, and names the sample certificate after it. Edit the metadata at the top of that file and render it:
+
+```bash
+quarto render my-certificate.qmd
+```
+
+The start of the metadata looks like this:
+
+```yaml
 title: "Certificate"
-bg-image: 
+bg-image:
   path: "assets/background/halftone-banner-curve.jpg"
 logo-image:
   path: "assets/logo.png"
-logo-height: 8mm
-fontsize: 11pt
 participant: "John Doe"
 statement: "has participated in the NBIS workshop"
 workshop: "Advanced analysis of data"
 dates: "18 - 23 Mar, 2027"
 location: "Uppsala"
 length: "40 hours"
-topics:
-  - "Introduction to data & data analysis"
-  - "Datatypes and data structures"
-  - "Literate programming using data"
-  - "Loops, conditional statements, functions and variable scope"
-  - "Importing and exporting data"
-  - "Visualization of data"
-  - "Introduction to tidy data"
-  - "Overview of package anatomy"
+format:
+  nbis-certificate-typst:
+    font-paths: fonts
+```
+
+See the [example PDF](template.pdf) and its [source](https://github.com/royfrancis/quarto-typst-certificate/blob/main/template.qmd).
+
+To create a certificate for another participant without editing the file:
+
+```bash
+quarto render my-certificate.qmd --metadata participant:"Sanna Jonsson"
+```
+
+## Fields
+
+### Content
+
+| Field | Content |
+|---|---|
+| `title` | Title at the top of the page |
+| `intro` | Text above the participant name |
+| `participant` | Name of the participant |
+| `statement` | Text above the workshop name |
+| `workshop` | Name of the workshop |
+| `dates`, `location`, `length` | Workshop details |
+| `topics` | List of topics, shown in two columns |
+| `signers` | List of up to three signers, see [Signers](#signers) |
+| `footnotes` | Small text at the bottom of the page |
+| `version` | Version, shown before the date at the bottom of the page. Quote it (`version: "2.0"`), otherwise trailing zeros are dropped |
+| `date`, `date-format` | Date after the version. Use `date: now` for the time of rendering |
+| `footer-text` | Text after the version and date |
+
+: {tbl-colwidths="[30,70]"}
+
+Text below the metadata is placed between the topics and the signatures.
+
+### Design
+
+| Field | Content | Default |
+|---|---|---|
+| `bg-image` | `path` to the background image, which covers the page | |
+| `logo-image` | `path` to the logo at the top left | |
+| `logo-height` | Height of the logo. Wide logos are scaled down to fit | `10mm` |
+| `sign-height` | Height of the signature images | `14mm` |
+| `font` | Font family, see [Fonts](#fonts) | `Lato` |
+| `fontsize` | Base font size. Headings scale with it | `11pt` |
+| `gap` | Space between the title and the text below | `96pt` |
+
+: {tbl-colwidths="[25,55,20]"}
+
+## Signers
+
+Each signer has a `name`, a `text` and an optional `image`. The columns fill the width of the page for one, two or three signers.
+
+```yaml
 signers:
   - image: "assets/signature.png"
     name: "John Doe, PhD"
     text: |
       Course Leader \
-      Associate Professor in Bioinformatics \
       NBIS | Uppsala University
-  - image: "assets/signature.png"
-    name: "Jane Doe, PhD"
-    text: |
-      Course Teacher \
-      Bioinformatician \
-      NBIS | Lund University
-  - image: "assets/signature.png"
-    name: "Alex Doe, PhD"
-    text: |
-      Head of Training \
-      Senior Bioinformatician \
-      NBIS | Stockholm University
-footnotes: |
-  This is a certificate of participation. Participants are not evaluated. \
-  **National Bioinformatics Infrastructure Sweden (NBIS)** is a distributed national research infrastructure supported by the Swedish Research Council, Science for Life Laboratory, Knut and Alice Wallenberg Foundation and all major Swedish 
-  universities in providing state-of-the-art bioinformatics to the Swedish life science research community.
-version: "v2.0."
-footer-text: "NBIS TRAINING • [www.nbis.se](https://www.nbis.se)"
-date: now
-date-format: "[Created] DD-MMM-YYYY [at] HH:mm[.]"
-papersize: a4
-format:
-  nbis-certificate-typst:
-    keep-typ: false
-    font-paths: fonts
----
+  - name: "Jane Doe, PhD"
+    text: "Course Teacher"
+```
+
+Use a signature with a transparent background, such as a PNG.
+
+## Backgrounds
+
+The sample comes with several A4 backgrounds in `assets/background`. To use another one, change the path:
+
+```yaml
+bg-image:
+  path: "assets/background/halftone-pills.jpg"
+```
+
+## Fonts
+
+Fonts are read from the `fonts` folder. If the folder is moved, update `font-paths`. To use another font, place the font files in the folder and set `font`:
+
+```yaml
+font: "Nunito"
+```
+
+- The name must be the one that Typst uses. It can differ from the name on Google Fonts, for example `Roboto` for Roboto Condensed. To list the names, run:
+
+```bash
+quarto typst fonts --font-path fonts
+```
+
+- If two fonts in the folder share a name, keep only one of them in the folder.
+- Only the selected font is used. Letters that it does not have are left blank, and all text is blank if the font is not found. Math uses a math font.
+- The design uses the weights regular, semibold and bold.
+

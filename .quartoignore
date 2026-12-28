@@ -5,6 +5,9 @@
 docs
 README.md
 LICENSE
-preview.jpg
+preview.*
 index.pdf
 index.typ
+_quarto.yml
+index.qmd
+CHANGELOG.md

@@ -1,0 +1,57 @@
+---
+title: "Certificate"
+bg-image: 
+  path: "assets/background/halftone-banner-curve.jpg"
+logo-image:
+  path: "assets/logo.png"
+logo-height: 8mm
+fontsize: 11pt
+participant: "John Doe"
+statement: "has participated in the NBIS workshop"
+workshop: "Advanced analysis of data"
+dates: "18 - 23 Mar, 2027"
+location: "Uppsala"
+length: "40 hours"
+topics:
+  - "Introduction to data & data analysis"
+  - "Datatypes and data structures"
+  - "Literate programming using data"
+  - "Loops, conditional statements, functions and variable scope"
+  - "Importing and exporting data"
+  - "Visualization of data"
+  - "Introduction to tidy data"
+  - "Overview of package anatomy"
+signers:
+  - image: "assets/signature.png"
+    name: "John Doe, PhD"
+    text: |
+      Course Leader \
+      Associate Professor in Bioinformatics \
+      NBIS | Uppsala University
+  - image: "assets/signature.png"
+    name: "Jane Doe, PhD"
+    text: |
+      Course Teacher \
+      Bioinformatician \
+      NBIS | Lund University
+  - image: "assets/signature.png"
+    name: "Alex Doe, PhD"
+    text: |
+      Head of Training \
+      Senior Bioinformatician \
+      NBIS | Stockholm University
+footnotes: |
+  This is a certificate of participation. Participants are not evaluated. \
+  **National Bioinformatics Infrastructure Sweden (NBIS)** is a distributed national research infrastructure supported by the Swedish Research Council, Science for Life Laboratory, Knut and Alice Wallenberg Foundation and all major Swedish 
+  universities in providing state-of-the-art bioinformatics to the Swedish life science research community.
+version: "v2.0."
+footer-text: "NBIS TRAINING • [www.nbis.se](https://www.nbis.se)"
+date: now
+date-format: "[Created] DD-MMM-YYYY [at] HH:mm[.]"
+papersize: a4
+brand: false
+format:
+  nbis-certificate-typst:
+    keep-typ: false
+    font-paths: fonts
+---

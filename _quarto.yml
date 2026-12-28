@@ -1,0 +1,29 @@
+project:
+  type: website
+  output-dir: docs
+
+website:
+  title: quarto-typst-certificate
+  site-url: "https://royfrancis.github.io/quarto-typst-certificate/"
+  description: "A Quarto extension to create PDF certificates with Typst"
+  navbar:
+    logo:
+      light: nbis-scilifelab
+      dark: nbis-scilifelab-dark
+    right:
+      - href: index.qmd
+        text: Home
+        aria-label: Home
+      - href: template.pdf
+        text: Example
+        aria-label: Example
+      - href: CHANGELOG.md
+        text: Versions
+        aria-label: Versions
+      - icon: github
+        aria-label: GitHub
+        href: https://github.com/royfrancis/quarto-typst-certificate
+  page-footer:
+    border: false
+    left: "{{< current_year >}} Roy Francis • [GPL-3.0 License](https://www.gnu.org/licenses/gpl-3.0.html)"
+    right: "Published with [Quarto](https://quarto.org/) {{< version >}}"

@@ -1,6 +1,8 @@
-# quarto-typst-certificate
+# quarto-typst-certificate <picture><source media="(prefers-color-scheme: dark)" srcset="_extensions/specky/assets/nbis-scilifelab-dark.svg"><img src="_extensions/specky/assets/nbis-scilifelab.svg" alt="NBIS and SciLifeLab" height="28" align="right"></picture>
 
-A quarto extension that uses typst to create a PDF certificate
+[![deploy](https://github.com/royfrancis/quarto-typst-certificate/actions/workflows/main.yml/badge.svg)](https://github.com/royfrancis/quarto-typst-certificate/actions/workflows/main.yml)
+
+A quarto extension that uses typst to create a PDF certificate. See the [documentation](https://royfrancis.github.io/quarto-typst-certificate/).
 
 <img src="preview.webp" width="400px">
 
@@ -19,16 +21,18 @@ quarto use template royfrancis/quarto-typst-certificate
 ## Render
 
 ```
-quarto render index.qmd
+quarto render template.qmd
 ```
 
 To modify parameters;
 
 ```
-quarto render index.qmd --metadata participant:"Sanna Jonsson"
+quarto render template.qmd --metadata participant:"Sanna Jonsson"
 ```
 
-The content is set in the metadata of `index.qmd`.
+`quarto use template` names the sample after the new folder, so use that name instead of `template.qmd`.
+
+The content is set in the metadata of the sample.
 
 | Field | Content |
 |---|---|
@@ -57,4 +61,4 @@ The content is set in the metadata of `index.qmd`.
 
 ---
 
-2026 • Roy Francis
+2027 • Roy Francis
