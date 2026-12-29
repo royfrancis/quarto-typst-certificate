@@ -5,11 +5,14 @@ bg-image:
 logo-image:
   path: "assets/logo.png"
 logo-height: 8mm
-fontsize: 11pt
+font: "Lato"
+font-size: 11pt
+text-color: "#444444"
+accent-color: "#A7C948"
 participant: "John Doe"
 statement: "has participated in the NBIS workshop"
 workshop: "Advanced analysis of data"
-dates: "18 - 23 Mar, 2027"
+date-range: "18 - 23 Mar, 2027"
 location: "Uppsala"
 length: "40 hours"
 topics:
@@ -48,10 +51,8 @@ version: "v2.0."
 footer-text: "NBIS TRAINING • [www.nbis.se](https://www.nbis.se)"
 date: now
 date-format: "[Created] DD-MMM-YYYY [at] HH:mm[.]"
-papersize: a4
 brand: false
 format:
   nbis-certificate-typst:
     keep-typ: false
-    font-paths: fonts
 ---

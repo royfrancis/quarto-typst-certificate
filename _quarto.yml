@@ -1,6 +1,10 @@
 project:
   type: website
   output-dir: docs
+  render:
+    - index.qmd
+    - template.qmd
+    - CHANGELOG.md
 
 website:
   title: quarto-typst-certificate

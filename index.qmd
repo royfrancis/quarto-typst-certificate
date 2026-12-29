@@ -9,17 +9,18 @@ toc: true
 
 ## Features
 
-- One-page A4 certificate as a PDF, with all content set in the YAML metadata
+- One-page certificate as a PDF, A4 by default, with all content set in the YAML metadata
 - Workshop name, date, location, duration and topics
-- Up to three signers with signature images
+- Signers with signature images
 - Full-page background image and a logo
-- Any font, with Lato included
+- Any font, with Lato included in the sample
 - Text that scales with one base font size
-- Fields that are left out are not shown
+- Settings for text and accent colors
+- Settings that are left out are not shown
 
 ## Install
 
-- Requires Quarto >= 1.4.533
+- Requires Quarto >= 1.7.0
 - To start from the sample certificate, run in the terminal:
 
 ```bash
@@ -53,12 +54,10 @@ logo-image:
 participant: "John Doe"
 statement: "has participated in the NBIS workshop"
 workshop: "Advanced analysis of data"
-dates: "18 - 23 Mar, 2027"
+date-range: "18 - 23 Mar, 2027"
 location: "Uppsala"
 length: "40 hours"
-format:
-  nbis-certificate-typst:
-    font-paths: fonts
+format: nbis-certificate-typst
 ```
 
 See the [example PDF](template.pdf) and its [source](https://github.com/royfrancis/quarto-typst-certificate/blob/main/template.qmd).
@@ -69,24 +68,27 @@ To create a certificate for another participant without editing the file:
 quarto render my-certificate.qmd --metadata participant:"Sanna Jonsson"
 ```
 
-## Fields
+## Settings
+
+All settings are optional. Unknown keys in `signers` and misspelled settings are reported as warnings when rendering.
 
 ### Content
 
-| Field | Content |
+| Setting | Content |
 |---|---|
-| `title` | Title at the top of the page |
+| `title` | Title at the top of the page, also used as the title of the PDF document |
 | `intro` | Text above the participant name |
 | `participant` | Name of the participant |
 | `statement` | Text above the workshop name |
 | `workshop` | Name of the workshop |
-| `dates`, `location`, `length` | Workshop details |
+| `date-range`, `location`, `length` | Workshop details |
 | `topics` | List of topics, shown in two columns |
-| `signers` | List of up to three signers, see [Signers](#signers) |
+| `signers` | List of signers, see [Signers](#signers) |
 | `footnotes` | Small text at the bottom of the page |
 | `version` | Version, shown before the date at the bottom of the page. Quote it (`version: "2.0"`), otherwise trailing zeros are dropped |
 | `date`, `date-format` | Date after the version. Use `date: now` for the time of rendering |
 | `footer-text` | Text after the version and date |
+| `lang` | Language code of the text, for example `sv` or `en-GB`. Labels such as "Topics covered" are in Swedish for `sv`, and in English for other languages |
 
 : {tbl-colwidths="[30,70]"}
 
@@ -94,21 +96,29 @@ Text below the metadata is placed between the topics and the signatures.
 
 ### Design
 
-| Field | Content | Default |
+| Setting | Content | Default |
 |---|---|---|
-| `bg-image` | `path` to the background image, which covers the page | |
-| `logo-image` | `path` to the logo at the top left | |
+| `bg-image` | Path to the background image, which covers the page | |
+| `logo-image` | Path to the logo at the top left | |
 | `logo-height` | Height of the logo. Wide logos are scaled down to fit | `10mm` |
 | `sign-height` | Height of the signature images | `14mm` |
-| `font` | Font family, see [Fonts](#fonts) | `Lato` |
-| `fontsize` | Base font size. Headings scale with it | `11pt` |
+| `papersize` | Size of the paper, for example `us-letter` | `a4` |
+| `font` | Font or a list of fonts, see [Fonts](#fonts) | `"Lato"` |
+| `font-size` | Base font size. Headings scale with it | `11pt` |
 | `gap` | Space between the title and the text below | `96pt` |
+| `text-color` | Color of all text | `"#444444"` |
+| `accent-color` | Color of the lines before the workshop details and of the bullets | `"#A7C948"` |
 
 : {tbl-colwidths="[25,55,20]"}
 
+- Sizes must include a unit, for example `10mm` or `11pt`.
+- Colors must be quoted hexadecimal values that start with `#`, for example `"#444444"`.
+- The Quarto options `margin` and `mainfont` are ignored.
+- A brand file (`_brand.yml`) in the project does not change the font, the logo, or the colors of the page, text, headings and links. Add `brand: false` to also turn off other brand styles, such as those for code.
+
 ## Signers
 
-Each signer has a `name`, a `text` and an optional `image`. The columns fill the width of the page for one, two or three signers.
+Each signer has a `name`, a `text` and an optional `image`. The columns fill the width of the page, with up to three signers per row.
 
 ```yaml
 signers:
@@ -121,7 +131,21 @@ signers:
     text: "Course Teacher"
 ```
 
+`text` can also be a list, with one item for each line.
+
 Use a signature with a transparent background, such as a PNG.
+
+## Images
+
+The logo, background and signatures are written as a path, or as a path with alternative text for screen readers. Use `none` to remove an image.
+
+```yaml
+logo-image:
+  path: "assets/logo.png"
+  alt: "NBIS and SciLifeLab"
+```
+
+For an accessible PDF, set `pdf-standard: ua-1`, `title` and alternative text for the logo and signatures. The footer cannot have links. Quarto 1.7 ignores `pdf-standard`, use a later version.
 
 ## Backgrounds
 
@@ -134,12 +158,16 @@ bg-image:
 
 ## Fonts
 
-Fonts are read from the `fonts` folder. If the folder is moved, update `font-paths`. To use another font, place the font files in the folder and set `font`:
+The certificate uses the Lato font. To use another font, set `font`:
 
 ```yaml
 font: "Nunito"
 ```
 
+- Fonts installed on the system can be used directly. Other fonts can be placed in the `fonts` folder next to the document.
+- If the font is not found, an installed font is used and a warning is shown.
+- Use a list of fonts for text in several scripts, for example `font: ["Lato", "Noto Sans JP"]`. Letters that are not in any of them are taken from other installed fonts.
+- To read fonts from another folder, set `font-paths`. In a project with documents in subfolders, set `font-paths: fonts` in `_quarto.yml` to use the `fonts` folder of the project for all of them.
 - The name must be the one that Typst uses. It can differ from the name on Google Fonts, for example `Roboto` for Roboto Condensed. To list the names, run:
 
 ```bash
@@ -147,6 +175,4 @@ quarto typst fonts --font-path fonts
 ```
 
 - If two fonts in the folder share a name, keep only one of them in the folder.
-- Only the selected font is used. Letters that it does not have are left blank, and all text is blank if the font is not found. Math uses a math font.
 - The design uses the weights regular, semibold and bold.
-

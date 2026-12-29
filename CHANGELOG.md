@@ -1,4 +1,33 @@
-# Changelog
+---
+title: Versions
+---
+
+## 0.0.4
+
+- 2026-12-29
+- Requires Quarto 1.7 or later
+- Content
+    - `dates` is renamed to `date-range`. The old name still works
+    - Words that start with `@` can be used in the metadata
+    - `lang` to set the language of the text. Labels are in Swedish for `sv`
+    - Text such as `10. June` is no longer changed to a list
+    - The `text` of a signer can be a list of lines
+- Text and fonts
+    - `fontsize` is renamed to `font-size`. The old name still works
+    - `font` can be a list of fonts
+    - An installed font is used if Lato is not found, and for letters that are not in the font
+    - Fonts are read from the `fonts` folder without setting `font-paths`
+    - Only the regular, semibold and bold weights of Lato are included
+    - Sizes without a supported unit stop the rendering with a message
+- Design
+    - `text-color` and `accent-color` to set the colors
+    - Callouts no longer have extra space below the title
+- Images
+    - Images can be written as a path, or as `path` with alternative text in `alt`. This includes the images of `signers`
+    - `none` removes an image
+- Other
+    - Warnings for unknown keys in `signers`, misspelled settings, footnotes in the footer, and the ignored options `margin` and `mainfont`
+    - A brand file does not change the font, the logo, or the colors of the page, text, headings and links
 
 ## 0.0.3
 
