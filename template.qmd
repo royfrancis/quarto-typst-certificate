@@ -44,7 +44,7 @@ signers:
       Senior Bioinformatician \
       NBIS | Stockholm University
 footnotes: |
-  This is a certificate of participation. Participants are not evaluated. \
+  This is a certificate of participation. \
   **National Bioinformatics Infrastructure Sweden (NBIS)** is a distributed national research infrastructure supported by the Swedish Research Council, Science for Life Laboratory, Knut and Alice Wallenberg Foundation and all major Swedish 
   universities in providing state-of-the-art bioinformatics to the Swedish life science research community.
 version: "v2.0."

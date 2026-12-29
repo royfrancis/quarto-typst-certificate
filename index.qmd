@@ -87,7 +87,7 @@ All settings are optional. Unknown keys in `signers` and misspelled settings are
 | `footnotes` | Small text at the bottom of the page |
 | `version` | Version, shown before the date at the bottom of the page. Quote it (`version: "2.0"`), otherwise trailing zeros are dropped |
 | `date`, `date-format` | Date after the version. Use `date: now` for the time of rendering |
-| `footer-text` | Text after the version and date |
+| `footer-text` | Text before the version and date |
 | `lang` | Language code of the text, for example `sv` or `en-GB`. Labels such as "Topics covered" are in Swedish for `sv`, and in English for other languages |
 
 : {tbl-colwidths="[30,70]"}

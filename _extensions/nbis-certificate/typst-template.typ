@@ -162,7 +162,7 @@
       set block(spacing: 1em)
       footnotes
       let stamp = (version, date).filter(it => it != none).join([ ])
-      pad(top: 1pt, (stamp, footer-text).filter(it => it != none).join([ • ]))
+      pad(top: 1pt, (footer-text, stamp).filter(it => it != none).join([ • ]))
     }))
   )
 

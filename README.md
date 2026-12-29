@@ -49,7 +49,7 @@ The content is set in the metadata of the sample. All settings are optional.
 | `footnotes` | Small text at the bottom of the page | |
 | `version` | Version, shown before the date at the bottom of the page | |
 | `date`, `date-format` | Date after the version. Use `date: now` for the time of rendering | |
-| `footer-text` | Text after the version and date | |
+| `footer-text` | Text before the version and date | |
 | `lang` | Language code of the text, for example `sv` or `en-GB`. Labels such as "Topics covered" are in Swedish for `sv`, and in English for other languages | `en` |
 | `bg-image` | Path to the background image, which covers the page | |
 | `logo-image` | Path to the logo at the top left | |

@@ -21,6 +21,7 @@ title: Versions
     - Sizes without a supported unit stop the rendering with a message
 - Design
     - `text-color` and `accent-color` to set the colors
+    - `footer-text` is shown before the version and date
     - Callouts no longer have extra space below the title
 - Images
     - Images can be written as a path, or as `path` with alternative text in `alt`. This includes the images of `signers`
