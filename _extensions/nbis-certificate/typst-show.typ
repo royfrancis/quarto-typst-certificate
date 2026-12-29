@@ -3,6 +3,10 @@
     title: [$title$],
   $endif$
 
+  $if(document-title)$
+    document-title: [$document-title$],
+  $endif$
+
   $if(gap)$
     gap: $gap$,
   $endif$
@@ -23,8 +27,10 @@
     workshop: [$workshop$],
   $endif$
 
-  $if(dates)$
-    dates: [$dates$],
+  $if(date-range)$
+    date-range: [$date-range$],
+  $elseif(dates)$
+    date-range: [$dates$],
   $endif$
 
   $if(location)$
@@ -47,9 +53,9 @@
     signers: (
       $for(signers)$
         (
-          image: $if(it.image)$"$it.image$".replace("\\", "")$else$none$endif$,
-          name: [$it.name$],
-          text: [$it.text$]
+          image: $if(it.image)$ $it.image$ $else$none$endif$,
+          name: $if(it.name)$[$it.name$]$else$none$endif$,
+          text: $if(it.text)$[$it.text$]$else$none$endif$
         ),
       $endfor$
     ),
@@ -59,28 +65,42 @@
     sign-height: $sign-height$,
   $endif$
 
-  $if(font)$
-    font: "$font$".replace("\\", ""),
+  $if(lang)$
+    lang: "$lang$",
   $endif$
 
-  $if(fontsize)$
-    fontsize: $fontsize$,
+  $if(region)$
+    region: "$region$",
+  $endif$
+
+  $if(font)$
+    font: $font$,
+  $endif$
+
+  $if(font-size)$
+    font-size: $font-size$,
+  $elseif(fontsize)$
+    font-size: $fontsize$,
   $endif$
 
   $if(logo-height)$
     logo-height: $logo-height$,
   $endif$
 
+  $if(text-color)$
+    text-color: $text-color$,
+  $endif$
+
+  $if(accent-color)$
+    accent-color: $accent-color$,
+  $endif$
+
   $if(bg-image)$
-    bg-image: (
-      path: "$bg-image.path$".replace("\\", "")
-    ),
+    bg-image: $bg-image$,
   $endif$
 
   $if(logo-image)$
-    logo-image: (
-      path: "$logo-image.path$".replace("\\", "")
-    ),
+    logo-image: $logo-image$,
   $endif$
 
   $if(footnotes)$
