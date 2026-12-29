@@ -1,8 +1,7 @@
-.quarto
+/.quarto/
 /docs/
+/_extensions/royfrancis/
 *_files/
 **/*.quarto_ipynb
+.claude/
 .DS_Store
-/_extensions/royfrancis/
-
-/.quarto/
